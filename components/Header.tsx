@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Search from "./Search";
+
 
 export default function Header(){
     return (
@@ -6,6 +8,7 @@ export default function Header(){
             <Link href="/" className="logo">
             Learning Notes
             </Link>
+            <Search />
             <nav className="nav">
                 <Link href="/create" className="btn">New note</Link>
                 <Link href="/auth/login" className="btn">Log in</Link>
