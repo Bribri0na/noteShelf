@@ -13,12 +13,6 @@ body {
   margin-bottom: 24px;
 }
 
-.post h1 {
-  font-size: clamp(28px, 5vw, 44px);
-  font-weight: 700;
-  line-height: 1.15;
-}
-
 .card-meta {
   margin-top: 4px;
   font-size: 14px;

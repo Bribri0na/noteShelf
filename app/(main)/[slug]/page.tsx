@@ -30,7 +30,7 @@ export default async function PostPage({ params }: Props) {
       <article className="post">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h1>{post.title}</h1>
+            <h1 className="text-2xl font-bold md:text-3xl">{post.title}</h1>
             <p className="card-meta">
               by {post.users?.username ?? "Unknown"} ·{" "}
               {new Date(post.created_at).toLocaleDateString("en-GB")}
