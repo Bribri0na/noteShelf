@@ -6,7 +6,7 @@ type Client = SupabaseClient<Database>;
 export const getHomePosts = (supabase: Client) => {
   return supabase
     .from("posts")
-    .select("id, title, slug, created_at, users(username)")
+    .select("id, title, slug, created_at, image, users(username)")
     .order("created_at", { ascending: false });
 };
 
@@ -26,3 +26,13 @@ export const searchPosts = (supabase: Client, searchTerm: string) => {
     .select("id, title, slug")
     .ilike("title", `%${searchTerm}%`);
 };
+
+export const getComments = (supabase: Client, postId: number) => {
+  return supabase
+    .from("comments")
+    .select("id, content, created_at, author, users(username)")
+    .eq("post_id", postId)
+    .order("created_at", { ascending: true });
+};
+
+export type CommentsType = QueryData<ReturnType<typeof getComments>>;

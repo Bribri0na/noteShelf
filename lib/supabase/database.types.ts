@@ -14,6 +14,56 @@ export type Database = {
   }
   public: {
     Tables: {
+      comments: {
+        Row: {
+          author: string
+          content: string
+          created_at: string
+          id: number
+          parent_id: number | null
+          post_id: number
+        }
+        ComputedFields: never
+        Insert: {
+          author: string
+          content: string
+          created_at?: string
+          id?: never
+          parent_id?: number | null
+          post_id: number
+        }
+        Update: {
+          author?: string
+          content?: string
+          created_at?: string
+          id?: never
+          parent_id?: number | null
+          post_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comments_author_fkey"
+            columns: ["author"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comments_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "comments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comments_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       posts: {
         Row: {
           author: string

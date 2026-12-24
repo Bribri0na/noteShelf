@@ -28,12 +28,26 @@ export async function updateSession(request: NextRequest) {
     },
   );
 
-  // Check who is logged in (this also refreshes the login if needed)
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  console.log("user in proxy:", user?.email ?? "not logged in");
+  const path = request.nextUrl.pathname;
+
+  const protectedRoutes = [/^\/create$/, /^\/[^\/]+\/edit$/];
+  const isProtected = protectedRoutes.some((route) => route.test(path));
+
+  if (isProtected && !user) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/auth/login";
+    return NextResponse.redirect(url);
+  }
+
+  if (user && path.startsWith("/auth")) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/";
+    return NextResponse.redirect(url);
+  }
 
   return supabaseResponse;
 }

@@ -9,6 +9,9 @@ export default function PostCard({ post }: Props) {
   return (
     <article className="card">
       <Link href={`/${post.slug}`}>
+        {post.image && (
+          <img src={post.image} alt={post.title} className="card-image" />
+        )}
         <h2 className="card-title">{post.title}</h2>
       </Link>
       <p className="card-meta">
