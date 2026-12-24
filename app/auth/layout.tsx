@@ -8,7 +8,7 @@ export default function AuthLayout({
   return (
     <div className="auth-page">
       <Link href="/" className="logo">
-        Learning Notes
+        NoteShelf
       </Link>
       <div className="auth-card">{children}</div>
     </div>

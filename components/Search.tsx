@@ -20,30 +20,42 @@ export default function Search() {
   });
 
   return (
-    <div className="search">
+    <div className="relative w-full max-w-md">
       <input
         type="search"
         placeholder="Search notes..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
-        className="search-input"
+        className="input w-full rounded-full"
       />
 
       {searchTerm.length > 3 && (
-        <div className="search-results">
-          {isFetching && <p>Searching...</p>}
-          {error && <p className="error">Search failed. Please try again.</p>}
-          {data && data.length === 0 && <p>No notes found.</p>}
-          {data?.map((post) => (
-            <Link
-              key={post.id}
-              href={`/${post.slug}`}
-              className="search-result"
-              onClick={() => setSearchTerm("")}
-            >
-              {post.title}
-            </Link>
-          ))}
+        <div className="absolute left-0 right-0 top-full z-40 mt-2 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg">
+          {isFetching && (
+            <p className="px-3 py-2 text-sm opacity-60">Searching...</p>
+          )}
+          {error && (
+            <p className="px-3 py-2 text-sm text-error">
+              Search failed. Please try again.
+            </p>
+          )}
+          {data && data.length === 0 && (
+            <p className="px-3 py-2 text-sm opacity-60">No notes found.</p>
+          )}
+          {data && data.length > 0 && (
+            <ul className="menu w-full p-0">
+              {data.map((post) => (
+                <li key={post.id}>
+                  <Link
+                    href={`/${post.slug}`}
+                    onClick={() => setSearchTerm("")}
+                  >
+                    {post.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
     </div>

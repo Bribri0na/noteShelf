@@ -12,10 +12,16 @@ export default async function CreatePage() {
     redirect("/auth/login");
   }
 
+  const { data: profile } = await supabase
+    .from("users")
+    .select("username")
+    .eq("id", user.id)
+    .single();
+
   return (
-    <main className="container">
-      <h1>Create a new note</h1>
-      <CreatePostForm />
-    </main>
+    <div>
+      <h1 className="mb-4 text-xl font-bold">New note</h1>
+      <CreatePostForm username={profile?.username ?? null} />
+    </div>
   );
 }

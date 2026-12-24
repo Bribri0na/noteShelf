@@ -7,12 +7,15 @@ export default async function Home() {
   const { data, error } = await getHomePosts(supabase);
 
   return (
-    <main className="container">
-      <h1>Latest notes</h1>
+    <div>
+      <h1 className="mb-6 text-2xl font-bold md:text-3xl">Latest notes</h1>
+
       {error && (
-        <p className="error">Could not load notes. Please try again.</p>
+        <div role="alert" className="alert alert-error">
+          Could not load notes. Please try again.
+        </div>
       )}
       {data && <HomePosts posts={data} />}
-    </main>
+    </div>
   );
 }

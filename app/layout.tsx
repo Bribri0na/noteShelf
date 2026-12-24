@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Learning Notes",
-  description: "Share and discuss study notes",
+  title: "NoteShelf",
+  description: "Share study notes, ask questions and learn together",
 };
 
 export default function RootLayout({

@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server-client";
 import { commentSchema } from "./schemas";
+import { revalidatePath } from "next/cache";
 
 export const addComment = async ({
   postId,
@@ -34,6 +35,7 @@ export const addComment = async ({
   if (error) {
     return { error: "Could not post your comment. Please try again." };
   }
+  revalidatePath("/");
 
   return { success: true };
 };

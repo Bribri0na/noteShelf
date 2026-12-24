@@ -6,7 +6,7 @@ type Client = SupabaseClient<Database>;
 export const getHomePosts = (supabase: Client) => {
   return supabase
     .from("posts")
-    .select("id, title, slug, created_at, image, users(username)")
+    .select("id, title, slug, content, created_at, image,users(username),comments(count)")
     .order("created_at", { ascending: false });
 };
 

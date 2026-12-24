@@ -25,16 +25,17 @@ export default async function EditPostPage({ params }: Props) {
   }
 
   return (
-    <main className="container narrow">
-      <h1 className="page-title">Edit note</h1>
+    <div>
+      <h1 className="mb-4 text-xl font-bold">Edit note</h1>
       <EditPostForm
         postId={post.id}
+        username={post.users?.username ?? null}
         initialValues={{
           title: post.title,
           content: post.content,
           image: post.image,
         }}
       />
-    </main>
+    </div>
   );
 }

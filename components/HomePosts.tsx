@@ -21,11 +21,11 @@ export default function HomePosts({ posts }: Props) {
   });
 
   if (data.length === 0) {
-    return <p>No notes yet.</p>;
+    return <p className="opacity-60">No notes yet.</p>;
   }
 
   return (
-    <div className="post-list">
+    <div className="divide-y divide-base-content/15 overflow-hidden rounded-box border border-base-content/15 bg-base-100">
       {data.map((post) => (
         <PostCard key={post.id} post={post} />
       ))}
